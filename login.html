@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOX Captação – Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .login-body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050505;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-body::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(214,177,95,0.06) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(214,177,95,0.04) 0%, transparent 50%);
+      animation: bgShift 12s ease-in-out infinite alternate;
+    }
+    @keyframes bgShift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(3%, -2%); }
+    }
+    .login-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 1rem;
+    }
+    .login-card {
+      background: linear-gradient(145deg, #0e0e0e 0%, #0a0a0a 100%);
+      border: 1px solid rgba(214,177,95,0.15);
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(214,177,95,0.03);
+    }
+    .login-logo img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(214,177,95,0.25));
+      margin-bottom: 1.5rem;
+      transition: filter 0.4s ease;
+    }
+    .login-logo img:hover {
+      filter: drop-shadow(0 0 30px rgba(214,177,95,0.45));
+    }
+    .login-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #D6B15F;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.5px;
+    }
+    .login-subtitle {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+    .input-group {
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #999;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: #151515;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .input-group input:focus {
+      border-color: #D6B15F;
+      box-shadow: 0 0 0 3px rgba(214,177,95,0.1);
+    }
+    .input-group input::placeholder {
+      color: #555;
+    }
+    .login-error {
+      background: rgba(231,76,60,0.1);
+      border: 1px solid rgba(231,76,60,0.3);
+      color: #E74C3C;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .btn-login {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, #D6B15F 0%, #C9A24E 100%);
+      color: #050505;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+      letter-spacing: 0.3px;
+    }
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(214,177,95,0.3);
+    }
+    .btn-login:active {
+      transform: translateY(0);
+    }
+    .login-footer {
+      margin-top: 2rem;
+      font-size: 0.72rem;
+      color: #444;
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body class="login-body">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="assets/logo_url_1762108889097.png" alt="NOX Logo">
+      </div>
+      <h1 class="login-title">Captação de Imóveis</h1>
+      <p class="login-subtitle">Sistema de gestão imobiliária – Camboriú</p>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Usuário</label>
+          <input type="text" id="username" name="username" placeholder="Digite seu usuário" required autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
+        </div>
+        <div id="loginError" class="login-error" style="display:none;"></div>
+        <button type="submit" class="btn-login">Entrar</button>
+      </form>
+      <p class="login-footer">© 2026 NOX Imobiliária – Todos os direitos reservados</p>
+    </div>
+  </div>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorEl = document.getElementById('loginError');
+      if (username === '1' && password === '1') {
+        localStorage.setItem('nox_auth', 'true');
+        localStorage.setItem('nox_user', 'Administrador');
+        window.location.href = 'app.html';
+      } else {
+        errorEl.textContent = 'Usuário ou senha incorretos.';
+        errorEl.style.display = 'block';
+        setTimeout(() => { errorEl.style.display = 'none'; }, 3000);
+      }
+    });
+    if (localStorage.getItem('nox_auth') === 'true') {
+      window.location.href = 'app.html';
+    }
+  </script>
+</body>
+</html>

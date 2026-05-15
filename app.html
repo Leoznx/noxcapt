@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOX Captação – Painel</title>
+  <meta name="description" content="Sistema de captação e gestão de imóveis – NOX Imobiliária, Camboriú">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <div class="app-container">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header" style="justify-content: center; padding: 2rem 1rem;">
+        <img src="assets/noxcapitacao.png" alt="Logo NOX Captações" style="width: 160px; height: auto; max-width: 100%;">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="imoveis" id="nav-imoveis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+          <span>Imóveis</span>
+        </a>
+        <a href="#" class="nav-item" data-page="crm" id="nav-crm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>CRM Contatos</span>
+        </a>
+        <a href="#" class="nav-item" data-page="coletor" id="nav-coletor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Coletor CTMGeo</span>
+        </a>
+        <a href="#" class="nav-item" data-page="iptu" id="nav-iptu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Coleta IPTU/CND</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <span class="user-name" id="displayUser">Administrador</span>
+          <button class="btn-logout" id="logoutBtn">Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <div class="topbar-right">
+          <span class="datetime" id="currentDateTime"></span>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <!-- ========== DASHBOARD ========== -->
+        <section id="page-dashboard" class="page active">
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="chart-grid" id="chartsArea"></div>
+        </section>
+
+        <!-- ========== IMÓVEIS ========== -->
+        <section id="page-imoveis" class="page">
+          <div class="table-header">
+            <div style="font-size:0.85rem;color:var(--gray-300)">Consulta de imóveis públicos coletados do cadastro imobiliário de Camboriú</div>
+            <div class="table-actions">
+              <button class="btn btn-danger" id="btnDeleteAllImoveis" style="margin-right: 0.5rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-right:0.3rem;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Excluir Todos do Banco
+              </button>
+              <button class="btn btn-gold" id="btnCsvExport">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Baixar CSV
+              </button>
+            </div>
+          </div>
+          <div class="filters-bar" id="imoveisFilters">
+            <div class="filter-group">
+              <label>Inscrição</label>
+              <input type="text" class="filter-input" id="filterInscricao" placeholder="Buscar...">
+            </div>
+            <div class="filter-group">
+              <label>Matrícula</label>
+              <input type="text" class="filter-input" id="filterMatricula" placeholder="Buscar...">
+            </div>
+            <div class="filter-group">
+              <label>Bairro</label>
+              <select class="filter-select" id="filterBairro"><option value="">Todos</option></select>
+            </div>
+            <div class="filter-group">
+              <label>Tipo</label>
+              <select class="filter-select" id="filterTipo"><option value="">Todos</option></select>
+            </div>
+            <div class="filter-group">
+              <label>Status</label>
+              <select class="filter-select" id="filterStatus"><option value="">Todos</option></select>
+            </div>
+            <div class="filter-group">
+              <label>Rua</label>
+              <input type="text" class="filter-input" id="filterRua" placeholder="Logradouro...">
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="imoveisTable">
+              <thead>
+                <tr>
+                  <th>Inscrição</th>
+                  <th>Logradouro</th>
+                  <th>Nº</th>
+                  <th>Bairro</th>
+                  <th>Cidade</th>
+                  <th>Tipo</th>
+                  <th>Bloco</th>
+                  <th>Unidade</th>
+                  <th>Área Terreno</th>
+                  <th>Área Constr.</th>
+                  <th>Quadra</th>
+                  <th>Lote</th>
+                  <th>Status</th>
+                  <th>Coletado em</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="imoveisBody"></tbody>
+            </table>
+            <div class="table-count" id="imoveisCount"></div>
+          </div>
+        </section>
+
+        <!-- ========== CRM ========== -->
+        <section id="page-crm" class="page">
+          <div class="table-header">
+            <div style="font-size:0.85rem;color:var(--gray-300)">Contatos vinculados aos imóveis – somente dados autorizados (LGPD)</div>
+            <div class="table-actions">
+              <button class="btn btn-gold" id="btnAddContato">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Novo Contato
+              </button>
+            </div>
+          </div>
+          <div class="filters-bar">
+            <div class="filter-group">
+              <label>Busca</label>
+              <input type="text" class="filter-input" id="filterCrmSearch" placeholder="Nome, CPF...">
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="crmTable">
+              <thead>
+                <tr>
+                  <th>Imóvel</th>
+                  <th>Nome</th>
+                  <th>CPF</th>
+                  <th>Rua</th>
+                  <th>Número</th>
+                  <th>Bairro</th>
+                  <th>Cidade</th>
+                  <th>CEP</th>
+                  <th>Bloco/Apto</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="crmBody"></tbody>
+            </table>
+            <div class="table-count" id="crmCount"></div>
+          </div>
+        </section>
+
+        <!-- ========== CAPTAÇÃO AUTOMÁTICA CTMGeo ========== -->
+        <section id="page-coletor" class="page">
+          <div style="margin-bottom:1.5rem;">
+            <h2 style="color:var(--gold);font-size:1.6rem;margin-bottom:.4rem;">Captação Automática CTMGeo</h2>
+            <p style="color:var(--gray-400);font-size:.9rem;">Busque imóveis disponíveis para venda ou aluguel, valide a disponibilidade e colete a inscrição imobiliária pelo CTMGeo Camboriú.</p>
+          </div>
+
+          <!-- STATS -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.8rem;margin-bottom:1.5rem;">
+            <div class="stat-card" style="background:var(--gray-900);border:1px solid var(--gray-800);border-radius:8px;padding:1rem;text-align:center;"><span style="font-size:.7rem;color:var(--gray-500);text-transform:uppercase;">Status Motor</span><strong id="capStatus" style="display:block;font-size:1.1rem;color:var(--gold);margin-top:.3rem;">Parado</strong></div>
+            <div class="stat-card" style="background:var(--gray-900);border:1px solid var(--gray-800);border-radius:8px;padding:1rem;text-align:center;"><span style="font-size:.7rem;color:var(--gray-500);text-transform:uppercase;">Fontes</span><strong id="capFontes" style="display:block;font-size:1.2rem;color:#fff;margin-top:.3rem;">0</strong></div>
+            <div class="stat-card" style="background:var(--gray-900);border:1px solid var(--gray-800);border-radius:8px;padding:1rem;text-align:center;"><span style="font-size:.7rem;color:var(--gray-500);text-transform:uppercase;">Encontrados</span><strong id="capEncontrados" style="display:block;font-size:1.2rem;color:var(--blue);margin-top:.3rem;">0</strong></div>
+            <div class="stat-card" style="background:var(--gray-900);border:1px solid var(--gray-800);border-radius:8px;padding:1rem;text-align:center;"><span style="font-size:.7rem;color:var(--gray-500);text-transform:uppercase;">Validados</span><strong id="capValidados" style="display:block;font-size:1.2rem;color:var(--purple);margin-top:.3rem;">0</strong></div>
+            <div class="stat-card" style="background:var(--gray-900);border:1px solid var(--gray-800);border-radius:8px;padding:1rem;text-align:center;"><span style="font-size:.7rem;color:var(--gray-500);text-transform:uppercase;">Coletados</span><strong id="capColetados" style="display:block;font-size:1.2rem;color:var(--green);margin-top:.3rem;">0</strong></div>
+            <div class="stat-card" style="background:var(--gray-900);border:1px solid var(--gray-800);border-radius:8px;padding:1rem;text-align:center;"><span style="font-size:.7rem;color:var(--gray-500);text-transform:uppercase;">Revisar</span><strong id="capRevisar" style="display:block;font-size:1.2rem;color:var(--orange);margin-top:.3rem;">0</strong></div>
+            <div class="stat-card" style="background:var(--gray-900);border:1px solid var(--gray-800);border-radius:8px;padding:1rem;text-align:center;"><span style="font-size:.7rem;color:var(--gray-500);text-transform:uppercase;">Erros</span><strong id="capErros" style="display:block;font-size:1.2rem;color:var(--red);margin-top:.3rem;">0</strong></div>
+          </div>
+
+          <!-- FONTES DE BUSCA -->
+          <div class="coletor-panel" style="margin-bottom:1.5rem;">
+            <h3 style="color:var(--gold);margin-bottom:1rem;font-size:1rem;">Fontes de Busca (Portais / URLs)</h3>
+            <form id="formFonte">
+              <div class="form-grid">
+                <div class="form-group"><label>Nome da Fonte</label><input type="text" id="fonteNome" placeholder="Ex: Portal ABC Camboriú" required></div>
+                <div class="form-group"><label>URL de Busca</label><input type="url" id="fonteUrl" placeholder="https://..." required></div>
+                <div class="form-group"><label>Finalidade</label><select id="fonteFinalidade" class="filter-select"><option value="ambos">Ambos</option><option value="venda">Venda</option><option value="aluguel">Aluguel</option></select></div>
+                <div class="form-group"><label>Ação</label><button type="submit" class="btn btn-outline" style="width:100%;">Adicionar Fonte</button></div>
+              </div>
+            </form>
+            <div class="table-wrapper" style="margin-top:1rem; max-height: 150px; overflow-y:auto;">
+              <table class="data-table" style="font-size:.85rem;">
+                <thead><tr><th>Nome</th><th>URL</th><th>Finalidade</th><th>Status</th><th>Ações</th></tr></thead>
+                <tbody id="fontesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- CONFIGURAÇÃO DA CAPTAÇÃO -->
+          <div class="coletor-panel" style="margin-bottom:1.5rem;">
+            <h3 style="color:var(--gray-300);margin-bottom:1rem;font-size:1rem;">Filtros e Configuração da Captação Automática</h3>
+            <div class="form-grid" style="margin-bottom:1rem;">
+                <div class="form-group"><label>Finalidade Geral</label><select id="capFiltroFinalidade" class="filter-select"><option value="ambos">Venda + Aluguel</option><option value="venda">Apenas Venda</option><option value="aluguel">Apenas Aluguel</option></select></div>
+                <div class="form-group"><label>Tipo de Imóvel</label><select id="capFiltroTipo" class="filter-select"><option value="todos">Todos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Sobrado</option><option>Sala comercial</option><option>Galpão</option></select></div>
+                <div class="form-group"><label>Bairro Preferencial</label><select id="capFiltroBairro" class="filter-select"><option value="todos">Todos em Camboriú</option><option>Centro</option><option>São Francisco De Assis</option><option>Areias</option><option>Tabuleiro</option><option>Monte Alegre</option><option>Cedro</option><option>Rio Pequeno</option></select></div>
+                <div class="form-group"><label>Limite por Execução</label><input type="number" id="capFiltroLimite" value="50" min="1" max="200"></div>
+            </div>
+            
+            <div style="display:flex;gap:.8rem;flex-wrap:wrap;border-top:1px solid var(--gray-800);padding-top:1rem;">
+              <button class="btn btn-gold" id="btnCapStart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><polygon points="5 3 19 12 5 21 5 3"/></svg> Iniciar Captação Automática</button>
+              <button class="btn btn-outline" id="btnCapPause" disabled>Pausar</button>
+              <button class="btn btn-outline" id="btnCapResume" disabled>Continuar</button>
+              <button class="btn btn-outline" id="btnCapCancel" disabled>Cancelar</button>
+              <button class="btn btn-danger" id="btnCapClearLogs" style="margin-left:auto;">Limpar Logs</button>
+            </div>
+          </div>
+
+          <!-- CONSOLE -->
+          <div class="coletor-panel" style="margin-bottom:1.5rem;">
+            <h3 style="color:var(--gray-300);margin-bottom:.8rem;font-size:.95rem;">Console de Execução</h3>
+            <div class="console-log" id="capLog" style="height:200px;">
+              <div class="log-entry" style="color:var(--green);"><span class="time">[Sistema]</span> Pronto. Cadastre fontes e inicie o motor de captação.</div>
+            </div>
+          </div>
+
+          <!-- TABELA DE IMÓVEIS -->
+          <div class="coletor-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
+              <h3 style="color:var(--gold);font-size:1rem;">Lista de Imóveis Captados</h3>
+              <div style="display:flex;gap:.5rem;align-items:center;">
+                <button class="btn btn-outline btn-sm" id="btnCapRefresh">Atualizar Lista</button>
+                <button class="btn btn-outline btn-sm" id="btnCapExport">Exportar</button>
+              </div>
+            </div>
+            <div class="table-wrapper" style="overflow-x:auto;">
+              <table class="data-table" id="captacaoTable">
+                <thead><tr><th>Título/Fonte</th><th>Fin.</th><th>Tipo</th><th>Endereço / Bairro</th><th>Status CTMGeo</th><th>Confiança</th><th>Inscrição CTMGeo</th><th>Ações</th></tr></thead>
+                <tbody id="captacaoBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========== IPTU/CND ========== -->
+        <section id="page-iptu" class="page">
+          <div class="coletor-panel">
+            <h3 style="color:var(--gold);margin-bottom:0.5rem;font-size:1rem;">Coleta IPTU / CND – Portal Atende.Net</h3>
+            <p style="font-size:0.82rem;color:var(--gray-400);margin-bottom:1.5rem;">Consulta de dados cadastrais no portal oficial da Prefeitura de Camboriú.<br>A automação só inicia quando você clicar em <strong>"Consultar"</strong>.</p>
+
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+              <button class="btn btn-gold iptu-mode-btn active" id="btnModoIPTU" style="flex:1;min-width:220px;padding:1rem 1.5rem;font-size:0.95rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                MODO 1: Emissão de Guias IPTU
+              </button>
+              <button class="btn btn-outline iptu-mode-btn" id="btnModoCND" style="flex:1;min-width:220px;padding:1rem 1.5rem;font-size:0.95rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                MODO 2: Certidão de Débitos
+              </button>
+            </div>
+
+            <div style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap;margin-bottom:1.5rem;">
+              <div class="filter-group" style="flex:1;min-width:250px;">
+                <label style="color:var(--gold);font-weight:600;">Inscrição Imobiliária</label>
+                <input type="text" class="filter-input" id="iptuInscricao" placeholder="00.00.000.0000" style="font-size:1.1rem;padding:0.8rem;">
+              </div>
+              <button class="btn btn-gold" id="btnIptuConsultar" style="padding:0.8rem 2rem;font-size:0.95rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Consultar
+              </button>
+            </div>
+
+            <!-- Step Tracker -->
+            <div class="iptu-steps" id="iptuSteps">
+              <div class="iptu-step" data-step="1"><span class="step-num">1</span><span class="step-text">Abrindo site</span></div>
+              <div class="iptu-step" data-step="2"><span class="step-num">2</span><span class="step-text">Fechando pop-up</span></div>
+              <div class="iptu-step" data-step="3"><span class="step-num">3</span><span class="step-text">Captcha</span></div>
+              <div class="iptu-step" data-step="4"><span class="step-num">4</span><span class="step-text">Tipo consulta</span></div>
+              <div class="iptu-step" data-step="5"><span class="step-num">5</span><span class="step-text">Inscrição</span></div>
+              <div class="iptu-step" data-step="6"><span class="step-num">6</span><span class="step-text">Consultar</span></div>
+              <div class="iptu-step" data-step="7"><span class="step-num">7</span><span class="step-text">PDF/resultado</span></div>
+              <div class="iptu-step" data-step="8"><span class="step-num">8</span><span class="step-text">Extraindo</span></div>
+              <div class="iptu-step" data-step="9"><span class="step-num">9</span><span class="step-text">Salvando CRM</span></div>
+              <div class="iptu-step" data-step="10"><span class="step-num">10</span><span class="step-text">Finalizado</span></div>
+            </div>
+
+            <!-- Captcha Alert -->
+            <div class="captcha-alert" id="captchaAlert" style="display:none;">
+              <div class="captcha-icon">⚠️</div>
+              <div class="captcha-msg">
+                <strong>CAPTCHA detectado! Aguardando ação manual.</strong><br>
+                Resolva o captcha manualmente no navegador aberto e depois clique em <strong>"Continuar após Captcha"</strong>.
+              </div>
+              <button class="btn btn-gold" id="btnCaptchaContinue" style="padding:0.7rem 2rem;font-size:0.95rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>
+                Continuar após Captcha
+              </button>
+            </div>
+
+            <!-- Status + Action Buttons -->
+            <div class="coletor-status" id="iptuStats" style="margin-top:1rem;">
+              <div class="coletor-stat">
+                <div class="label">Status</div>
+                <div class="value" id="iptuStatus" style="font-size:1rem;">Parado</div>
+              </div>
+              <div class="coletor-stat">
+                <div class="label">Etapa</div>
+                <div class="value" id="iptuEtapa" style="font-size:0.85rem;">–</div>
+              </div>
+              <div class="coletor-stat">
+                <div class="label">Modo</div>
+                <div class="value" id="iptuModo" style="font-size:0.85rem;">IPTU</div>
+              </div>
+            </div>
+
+            <div class="coletor-actions" style="margin-top:1rem;">
+              <button class="btn btn-outline" id="btnIptuRetry" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                Tentar novamente
+              </button>
+              <button class="btn btn-outline" id="btnIptuLimpar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Limpar Console
+              </button>
+              <button class="btn btn-primary" id="btnIptuCaptcha" style="display: none; gap: 0.5rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>
+                Continuar após Captcha
+              </button>
+            </div>
+          </div>
+
+          <div class="coletor-panel">
+            <h3 style="color:var(--gray-300);margin-bottom:1rem;font-size:0.9rem;">Console de Logs</h3>
+            <div class="console-log" id="iptuLog" style="max-height:400px;">
+              <div class="log-entry"><span class="time">[Sistema]</span> Pronto. Insira uma inscrição e selecione o modo de consulta.</div>
+            </div>
+          </div>
+
+          <div class="coletor-panel" id="iptuResultPanel" style="display:none;">
+            <h3 style="color:var(--gold);margin-bottom:1rem;font-size:0.9rem;">Dados Extraídos</h3>
+            <div class="ficha-grid" id="iptuResultGrid"></div>
+            <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+              <button class="btn btn-gold" id="btnIptuSendCRM">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Enviar para CRM Contatos
+              </button>
+              <button class="btn btn-success" id="btnIptuViewCRM" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                Ver no CRM Contatos
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== FICHA MODAL ===== -->
+  <div class="modal-overlay" id="fichaModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Ficha do Imóvel</h2>
+        <button class="modal-close" id="fichaClose">&times;</button>
+      </div>
+      <div class="modal-body" id="fichaBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== CRM ADD/EDIT MODAL ===== -->
+  <div class="modal-overlay" id="crmModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="crmModalTitle">Novo Contato</h2>
+        <button class="modal-close" id="crmModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="crmForm">
+          <input type="hidden" id="crmEditId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="crmImovel">Imóvel vinculado (inscrição)</label>
+              <input type="text" id="crmImovel" placeholder="Ex: 01.01.001.0001">
+            </div>
+            <div class="form-group">
+              <label for="crmNome">Nome</label>
+              <input type="text" id="crmNome">
+            </div>
+            <div class="form-group">
+              <label for="crmCpf">CPF</label>
+              <input type="text" id="crmCpf" placeholder="000.000.000-00">
+            </div>
+            <div class="form-group">
+              <label for="crmRua">Rua</label>
+              <input type="text" id="crmRua">
+            </div>
+            <div class="form-group">
+              <label for="crmNumero">Número</label>
+              <input type="text" id="crmNumero">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="crmCancelBtn">Cancelar</button>
+            <button type="submit" class="btn btn-gold">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CARTEIRA DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="carteiraModal">
+    <div class="modal-content" style="max-width:750px;">
+      <div class="modal-header">
+        <h2 id="carteiraModalTitle">Detalhes do Imóvel</h2>
+        <button class="modal-close" id="carteiraModalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="carteiraModalBody"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
